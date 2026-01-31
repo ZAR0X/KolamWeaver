@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kolam Weaver | Digital Heritage</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body>
+    <div class="background-mesh"></div>
+
+    <header>
+      <div class="logo"><i class="fa-solid fa-infinity"></i> KolamWeaver</div>
+      <nav>
+        <a href="#analyze" class="active">Analyze</a>
+        <a href="#decode">Decode</a>
+        <a href="#experience">Experience</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section id="hero" class="active-section">
+        <div class="hero-content">
+          <h1>
+            Weaving Tradition into the
+            <span class="gradient-text">Digital Age</span>
+          </h1>
+          <p>
+            Upload a Kolam design to decode its mathematical DNA and experience
+            it in Augmented Reality.
+          </p>
+          <div class="cta-buttons">
+            <button id="start-btn" class="primary-btn">
+              Start Weaving <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <!-- 3D or Animated SVG placeholder -->
+          <div class="kolam-spinner"></div>
+        </div>
+      </section>
+
+      <!-- UPLOAD SECTION -->
+      <section id="upload-section">
+        <div class="glass-card upload-container">
+          <h2>Analyze Pattern</h2>
+          <div id="drop-zone" class="drop-zone">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p>Drag & Drop your Kolam image here</p>
+            <span>or click to browse</span>
+            <input type="file" id="file-input" accept="image/*" hidden />
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESSING SECTION -->
+      <section id="processing-section">
+        <div class="processing-visual">
+          <div class="scanner-line"></div>
+          <div class="node-network"></div>
+        </div>
+        <h3 id="process-status">Extracting Graph Topology...</h3>
+      </section>
+
+      <!-- RESULT SECTION -->
+      <section id="result-section">
+        <div class="result-grid">
+          <!-- Original Image -->
+          <div class="glass-card image-preview-card">
+            <h3>Input</h3>
+            <img id="uploaded-image" src="" alt="Uploaded Kolam" />
+          </div>
+
+          <!-- Data Panel -->
+          <div class="glass-card data-card">
+            <h3>Decoded DNA</h3>
+            <ul class="stats-list">
+              <li>
+                <span class="label">Nodes</span>
+                <span class="value" id="node-count">--</span>
+              </li>
+              <li>
+                <span class="label">Edges</span>
+                <span class="value" id="edge-count">--</span>
+              </li>
+              <li>
+                <span class="label">Symmetry</span>
+                <span class="value" id="symmetry-score">--</span>
+              </li>
+              <li>
+                <span class="label">Pattern Type</span>
+                <span class="value" id="pattern-type">--</span>
+              </li>
+              <li>
+                <span class="label">Signature</span>
+                <span class="value code-font" id="math-sig">--</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- AR Simulation -->
+          <div class="glass-card ar-card">
+            <h3>AR Preview</h3>
+            <div id="ar-canvas-container"></div>
+            <button class="ar-btn">
+              <i class="fa-solid fa-vr-cardboard"></i> View in WebXR
+            </button>
+            <button class="reset-btn" onclick="location.reload()">
+              <i class="fa-solid fa-rotate-right"></i> Scan Another
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
